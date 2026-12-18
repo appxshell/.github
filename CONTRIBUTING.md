@@ -57,7 +57,7 @@ request, including commits an agent wrote for them, needs no sign-off.
     other before merging.
   - Websites keep English at `/` and Simplified Chinese at `/zh/`, with a language switch on every page.
 - **What contributors and agents read is English only**: `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/GLOSSARY.md`,
-  specs and decision records. One copy can't drift.
+  specs, decision records, the reference in `docs/reference/` and agent skills. One copy can't drift.
 - Product names are never translated: App X Shell, `<Name> Shell` (DSH Shell, Link Shell), ui.xshell.
 
 ## What every repository has
@@ -66,16 +66,51 @@ request, including commits an agent wrote for them, needs no sign-off.
 | --------------------------- | ------------------------------------------------------------------------------------------- |
 | `README.md`, `README.zh.md` | What it is and how to run it, in both languages                                             |
 | `docs/social-preview.png`   | The 1280×640 social preview, shown under the language links in both READMEs                 |
-| `LICENSE`, `NOTICE`         | Apache-2.0; `NOTICE` says that the App X Shell name and logo are not licensed with the code |
+| `LICENSE`, `NOTICE`         | Apache-2.0; `NOTICE` says that the App X Shell name and logo are not licensed with the code, and links the trademark guidelines |
 | `AGENTS.md`, `CLAUDE.md`    | How to work in the repo; `CLAUDE.md` is one line, `@AGENTS.md`                              |
 | `docs/ARCHITECTURE.md`      | How it is built (stack, layout, layers, seams), once the first convention is settled        |
 | `docs/GLOSSARY.md`          | What its terms mean, once the first term is settled                                         |
 | `docs/specs/`, `docs/decisions/` | Optional: `YYYY-MM-DD-<feature>.md` goals, `NNNN-<decision>.md` hard-to-undo choices  |
+| `website/`                  | The product's own site and user guide at `<id>.xshell.app` (see below)                      |
+| `docs/reference/`, `skills/appxshell-<id>/` | The reference and the agent skill, once the project has an API, a command line or a configuration others use (see below) |
 | A lockfile                  | Committed; installs and CI use it                                                           |
 | A CI workflow               | Runs the `check` and `test` entry points on every pull request                              |
 
 The social preview is made with `brand/tools/social.py` in appxshell/xshell.app. Upload the same image in the
 repository's Settings → General → Social preview.
+
+## Websites, documentation and agent skills
+
+Every project documents itself in its own repository, in three layers, each with one source:
+
+| Layer                  | Where                            | For                                      | Language            |
+| ---------------------- | -------------------------------- | ---------------------------------------- | ------------------- |
+| Reference              | `docs/reference/`                | Developers and agents using the project  | English             |
+| Agent skill            | `skills/appxshell-<id>/`         | Coding agents using the project          | English             |
+| Website and user guide | `website/`, at `<id>.xshell.app` | Users                                    | English and Chinese |
+
+- **The reference is the one source** for what the project offers to code and to people who script it: its API,
+  components, command line, configuration, file formats and protocol. One file per unit (`docs/reference/<unit>.md`),
+  indexed by what each is for in `docs/reference/README.md`. A unit's file starts with the sections Usage, When not to
+  use, API (as tables) and Examples; how it is built and why go below them.
+- **Reference first.** A pull request that changes any of these changes its reference before the code, in the same
+  pull request or one before it, and lists the changes in its description.
+- **The agent skill teaches agents to use the project**, not to work on it (that is appxshell/skills). `SKILL.md` is
+  written by hand: when it applies, the rules agents get wrong, and how to verify. Its `references/` are generated
+  from `docs/reference/` (the four sections above) by `fix`, and `check` fails when they are out of date. A generated
+  file says at its top where it comes from and is never edited by hand. It installs with
+  `npx skills add appxshell/<repository>`.
+- **The website** is [Astro](https://astro.build) with [Starlight](https://starlight.astro.build) in `website/`,
+  deployed by GitHub Pages to `<id>.xshell.app`: what the product is, downloads, and the user guide. It doesn't restate
+  the reference but links to it, and publishes for agents an `llms.txt` (generated with the skill's references) and an
+  `llms-full.txt` (made when the site builds).
+- **What each project has.** A library or a service other code calls (ui, Link Shell) has all three. An app has its
+  website and user guide, and adds the reference and the skill once it has a command line, a configuration or an API
+  that others use. What leaves the device, where it goes and what is kept is a page of the user guide, the privacy
+  note.
+- **xshell.app** holds the brand, the product list and the roadmap, and links to each product's site; product docs
+  stay in the product's repository.
+- **`AGENTS.md` says where to read**: a table from each kind of change to the document to read first.
 
 ## Code and checks
 
@@ -124,7 +159,7 @@ repository's Settings → General → Social preview.
 | `ui`         | ui.xshell: the shared interface components and their per-platform styles    |
 | `link-shell` | Link Shell: device-to-device connections, the shared connectivity layer     |
 | `dsh-shell`  | DSH Shell: the native client for DeepSeek Harness                           |
-| `skills`     | The organization's agent skills                                             |
+| `skills`     | The organization's agent skills for working on these repositories; each project's skill for using it lives in that project |
 
 A change goes where its owner is: what two shells need goes into `ui` (interface) or `link-shell` (connectivity), not a
 copy in each. Windows, navigation, updates and system capabilities come from NSH itself.
@@ -132,15 +167,17 @@ copy in each. Windows, navigation, updates and system capabilities come from NSH
 ## Names and brand
 
 - Products are named `<Name> Shell`; an abbreviation is written in capitals (DSH Shell). The parent brand is App X
-  Shell, never "Xshell" or "XShell". ui.xshell is a library and has no "Shell" in its name. The full rules are in
-  `brand/naming.md` of appxshell/xshell.app.
+  Shell, written in full every time, never "X Shell", "Xshell" or "XShell". ui.xshell is a library and has no "Shell"
+  in its name. The full rules are in `brand/naming.md` of appxshell/xshell.app.
 - Identifiers use the lowercase `<id>`: site `<id>.xshell.app`, repository `appxshell/<id>-shell`, package
   `@appxshell/<id>`, app id `app.xshell.<id>`.
 - Colours, logos, icons and social previews come from `brand/` in appxshell/xshell.app (`tokens.json`,
   `products.json`, and the generators in `brand/tools/`); a new product gets its `products.json` entry first.
 - DSH Shell is built on DeepSeek Harness and is not an official DeepSeek product. Say so wherever DSH Shell is
   presented.
-- The App X Shell name and logo are not covered by Apache-2.0.
+- The App X Shell name and logo are not covered by Apache-2.0. How others may use them is in the
+  [trademark guidelines](https://github.com/appxshell/xshell.app/blob/main/TRADEMARKS.md); App X Shell is not
+  affiliated with NetSarang's Xshell.
 - Code adapted from elsewhere keeps its license and attribution, noted in `NOTICE` or beside the code; code under a
   license incompatible with Apache-2.0 doesn't come in.
 
