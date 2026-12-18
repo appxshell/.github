@@ -19,5 +19,5 @@
 
 - [ ] `check` and `test` pass
 - [ ] `README.md` and `README.zh.md` changed together, if either changed
-- [ ] A line under `## Unreleased` in `CHANGELOG.md`, if users or callers will notice the change
+- [ ] The title says in one sentence what changes for users (it becomes the release-notes line)
 - [ ] Commits signed off (`git commit -s`), if you are not a maintainer
