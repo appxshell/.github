@@ -91,8 +91,10 @@ Social preview 里上传。
 - **Agent 技能教 Agent 怎么用这个项目**，不教怎么开发它（那是 appxshell/skills 的事）。`SKILL.md` 手写：什么时候用、
   Agent 容易做错的规则、怎么验证。`references/` 由 `fix` 从 `docs/reference/` 生成（上面那四节），过期时 `check`
   报错。生成的文件开头写明从哪里生成，不手改。安装方式是 `npx skills add appxshell/<仓库名>`。
-- **官网**用 [Astro](https://astro.build) 加 [Starlight](https://starlight.astro.build)，放在 `website/`，由 GitHub
-  Pages 部署到 `<id>.xshell.app`：产品是什么、下载、使用指南。官网不重写参考文档，只链接过去，并给 Agent 发布
+- **官网**用 [Astro](https://astro.build) 加 [Fumadocs](https://www.fumadocs.dev/docs/astro)，放在 `website/`，
+  套用共用主题 `@appxshell/docs-theme`（在 appxshell/xshell.app 里），让每个站点和 xshell.app 一个样子，强调色用
+  产品自己的颜色；怎么搭见[文档站](https://xshell.app/zh/docs/docs-sites/)。由 GitHub Pages 部署到
+  `<id>.xshell.app`：产品是什么、下载、使用指南。官网不重写参考文档，只链接过去，并给 Agent 发布
   `llms.txt`（和技能的 references 一起生成）和 `llms-full.txt`（构建网站时生成）。
 - **每个项目要有哪些。** 被别的代码调用的库或服务（ui、Link Shell）三层都要。应用先要官网和使用指南，有了给别人用的
   命令行、配置或 API 后再加参考文档和技能。什么数据离开设备、发到哪里、保存什么，写成使用指南里的一页隐私说明。
