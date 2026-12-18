@@ -15,3 +15,4 @@ Two shared layers sit underneath: the UI layer ui.xshell (moving over from shadc
 DSH Shell is built on DeepSeek Harness and is not an official DeepSeek product.
 
 All code is released under Apache-2.0.
+
