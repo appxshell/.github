@@ -100,10 +100,12 @@ Every project documents itself in its own repository, in three layers, each with
   from `docs/reference/` (the four sections above) by `fix`, and `check` fails when they are out of date. A generated
   file says at its top where it comes from and is never edited by hand. It installs with
   `npx skills add appxshell/<repository>`.
-- **The website** is [Astro](https://astro.build) with [Starlight](https://starlight.astro.build) in `website/`,
-  deployed by GitHub Pages to `<id>.xshell.app`: what the product is, downloads, and the user guide. It doesn't restate
-  the reference but links to it, and publishes for agents an `llms.txt` (generated with the skill's references) and an
-  `llms-full.txt` (made when the site builds).
+- **The website** is [Astro](https://astro.build) with [Fumadocs](https://www.fumadocs.dev/docs/astro) in `website/`,
+  styled with the shared theme `@appxshell/docs-theme` (in appxshell/xshell.app) so every site looks like xshell.app,
+  with the product's colour as its accent; [Docs sites](https://xshell.app/docs/docs-sites/) says how to set one up.
+  It is deployed by GitHub Pages to `<id>.xshell.app`: what the product is, downloads, and the user guide. It doesn't
+  restate the reference but links to it, and publishes for agents an `llms.txt` (generated with the skill's
+  references) and an `llms-full.txt` (made when the site builds).
 - **What each project has.** A library or a service other code calls (ui, Link Shell) has all three. An app has its
   website and user guide, and adds the reference and the skill once it has a command line, a configuration or an API
   that others use. What leaves the device, where it goes and what is kept is a page of the user guide, the privacy
