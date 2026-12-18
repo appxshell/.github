@@ -16,6 +16,7 @@ Thanks for helping out.
 - Change both files in the same PR. If you can only write one language, say so in the PR and a maintainer will fill in the other before merging.
 - Product names stay the same in both languages: App X Shell, `<Name> Shell` (for example DSH Shell, Link Shell), ui.xshell.
 - The website xshell.app follows the same rule: English at `/`, Simplified Chinese at `/zh/`, with a language switch on every page.
+- Each project repository keeps its social preview image at `docs/social-preview.png` (1280×640, made with `brand/tools/social.py` in appxshell/xshell.app) and shows it right under the language links in both READMEs. Upload the same image in the repository's Settings → General → Social preview.
 
 ---
 
@@ -37,3 +38,4 @@ Thanks for helping out.
 - 两份在同一个 PR 里一起改。只能写一种语言时，在 PR 里说明，维护者会在合入前补上另一份。
 - 产品名在两种语言里都不翻译：App X Shell、`<名称> Shell`（如 DSH Shell、Link Shell）、ui.xshell。
 - 官网 xshell.app 同样中英两版：英文在 `/`，简体中文在 `/zh/`，每页都能切换语言。
+- 每个项目仓库把自己的分享预览图放在 `docs/social-preview.png`（1280×640，用 appxshell/xshell.app 里的 `brand/tools/social.py` 生成），并在中英两份 README 的语言切换下面显示它。同一张图也在仓库 Settings → General → Social preview 里上传。
