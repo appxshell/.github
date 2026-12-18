@@ -31,6 +31,8 @@ npx skills add longbridge/nsh    # NSH 官方的编码和设计指南
 - **每个提交是一步**：能单独构建、单独看懂。引入替代品的那个提交，同时删掉被替代的东西。
 - **合并方式**：rebase merge，每个提交原样进入 `main`。本来就只有一步的分支才用 squash。CI 通过后才合并。
   Agent 只在维护者对这个 PR 明确同意后才合并。
+- **PR 标题**：用 Conventional Commits 格式写一句话，告诉用户改了什么（`feat(client): show recent sessions`）。
+  它就是这个 PR 在发版说明里的那一行。
 - **PR 描述**：为什么改、对用户来说改前和改后有什么不同、怎么验证的、有意不做什么。PR 模板会提示这几项。
 
 ## 签名（DCO）
@@ -59,7 +61,6 @@ npx skills add longbridge/nsh    # NSH 官方的编码和设计指南
 | `docs/social-preview.png`   | 1280×640 的分享预览图，在两份 README 的语言切换下方显示          |
 | `LICENSE`、`NOTICE`         | Apache-2.0；`NOTICE` 写明 App X Shell 的名称和标志不随代码授权   |
 | `AGENTS.md`、`CLAUDE.md`    | 在这个仓库里怎么工作；`CLAUDE.md` 只有一行 `@AGENTS.md`          |
-| `CHANGELOG.md`              | 仓库开始发布之后才有                                             |
 | `docs/ARCHITECTURE.md`      | 怎么构建的（技术栈、目录、分层、接缝），定下第一条约定时创建     |
 | `docs/GLOSSARY.md`          | 术语的含义，定下第一个术语时创建                                 |
 | `docs/specs/`、`docs/decisions/` | 可选：`YYYY-MM-DD-<feature>.md` 写目标，`NNNN-<decision>.md` 写难以撤回的决定 |
@@ -86,12 +87,11 @@ Social preview 里上传。
 - **破坏性改动**指用户、调用方或部署依赖的东西行为变了：公开 API、命令行参数、配置项名称和格式、文件格式、数据结构、
   环境变量、最低平台版本。
 - **版本号只放一处**：主清单文件（`package.json`、`Cargo.toml`、`nsh.json`），其他地方的副本都从它生成。
-- **`CHANGELOG.md`** 用 [Keep a Changelog](https://keepachangelog.com/zh-CN/) 格式，写英文。用户、调用方或部署能察觉到
-  的改动，在 PR 里往 `## Unreleased` 下加一行，按 Added、Changed、Deprecated、Removed、Fixed、Security 分组。重构、
-  测试和 CI 的改动不写。
-- **发布**是一个标题为 `chore(release): vX.Y.Z` 的 PR：把 `Unreleased` 移到 `## [X.Y.Z] - YYYY-MM-DD` 下，改好主清单
-  里的版本，别的什么都不改。合并后给这个提交打附注标签 `vX.Y.Z`，发一个 GitHub Release，说明就用 CHANGELOG 里这一节；
-  预发布版本是 `vX.Y.Z-beta.1`，并标为预发布。要发出去的东西由 CI 从标签构建。标签不移动、不复用。
+- **不用 `CHANGELOG.md`**。发版说明用 GitHub 自动生成的 Release Notes：每个合并的 PR 一行，就是它的标题。所以每个 PR
+  标题都要写给用户看。
+- **发布**是一个标题为 `chore(release): vX.Y.Z` 的 PR：只改主清单里的版本，别的什么都不改。合并后给这个提交打附注标签
+  `vX.Y.Z`，从这个标签发 GitHub Release，说明用自动生成的；只有破坏性改动需要用户做什么时才手动补上。预发布版本是
+  `vX.Y.Z-beta.1`，并标为预发布。要发出去的东西由 CI 从标签构建。标签不移动、不复用。
 - **发布到**应用商店、包仓库或网站，只在维护者对这次发布明确同意后进行。
 - **NSH 应用**：`nsh.json` 的 `version` 用同一个版本号；`build` 每次上传应用商店都要增加，由 CI 用运行编号填。各平台
   在各自系统的 runner 上打包。应用 id `app.xshell.<id>` 上架后不再改。签名密钥和商店凭据放在 CI secrets 里，不进仓库。

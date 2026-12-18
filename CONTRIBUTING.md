@@ -33,6 +33,8 @@ npx skills add longbridge/nsh    # NSH's own coding and design guides
   replaces.
 - **Merging**: rebase merge, so each commit lands on `main` as written. Squash only a branch that is one step anyway.
   Merge only when CI is green. An agent merges only when a maintainer says so for that pull request.
+- **Pull request title**: one sentence in Conventional Commits form that tells users what changed
+  (`feat(client): show recent sessions`). It becomes that pull request's line in the release notes.
 - **Pull request description**: why, what changes for the user (before and after), how it was verified, and what is
   deliberately left out. The template asks for these.
 
@@ -66,7 +68,6 @@ request, including commits an agent wrote for them, needs no sign-off.
 | `docs/social-preview.png`   | The 1280×640 social preview, shown under the language links in both READMEs                 |
 | `LICENSE`, `NOTICE`         | Apache-2.0; `NOTICE` says that the App X Shell name and logo are not licensed with the code |
 | `AGENTS.md`, `CLAUDE.md`    | How to work in the repo; `CLAUDE.md` is one line, `@AGENTS.md`                              |
-| `CHANGELOG.md`              | Once the repository releases anything                                                       |
 | `docs/ARCHITECTURE.md`      | How it is built (stack, layout, layers, seams), once the first convention is settled        |
 | `docs/GLOSSARY.md`          | What its terms mean, once the first term is settled                                         |
 | `docs/specs/`, `docs/decisions/` | Optional: `YYYY-MM-DD-<feature>.md` goals, `NNNN-<decision>.md` hard-to-undo choices  |
@@ -96,12 +97,11 @@ repository's Settings → General → Social preview.
   config names and formats, file formats, schemas, environment variables, a minimum platform version.
 - **The version lives in one place**, the main manifest (`package.json`, `Cargo.toml`, `nsh.json`); other copies are
   generated from it.
-- **`CHANGELOG.md`** in the [Keep a Changelog](https://keepachangelog.com) format, in English. A pull request that
-  changes anything a user, a caller or a deployment notices adds a line under `## Unreleased`, grouped as Added,
-  Changed, Deprecated, Removed, Fixed or Security. Refactors, tests and CI changes get none.
-- **A release** is a pull request titled `chore(release): vX.Y.Z` that moves `Unreleased` under
-  `## [X.Y.Z] - YYYY-MM-DD`, sets the version in the manifest, and changes nothing else. Once it merges, the merged commit
-  gets an annotated tag `vX.Y.Z` and a GitHub Release whose notes are that CHANGELOG section; pre-releases are
+- **No `CHANGELOG.md`.** Release notes are GitHub's automatically generated notes: one line per merged pull request,
+  its title. That is why every pull request title is written for users.
+- **A release** is a pull request titled `chore(release): vX.Y.Z` that sets the version in the manifest and changes
+  nothing else. Once it merges, the merged commit gets an annotated tag `vX.Y.Z` and a GitHub Release from that tag with
+  generated release notes; add by hand only what a breaking change requires users to do. Pre-releases are
   `vX.Y.Z-beta.1` and marked as such. What ships is built from the tag in CI. A tag is never moved or reused.
 - **Publishing** to a store, a registry or a website happens only when a maintainer says so for that release.
 - **NSH apps**: `version` in `nsh.json` is the same version; `build` grows with every store upload, set by CI from the
