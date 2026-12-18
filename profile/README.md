@@ -1,13 +1,17 @@
 # App X Shell
 
-给常用应用做原生、优质体验的壳。每个壳一个仓库，用 NSH（Native Shell）编写，在 iOS、Android、macOS、Windows、Linux 和 Web 上体验一致。
+English | [简体中文](README.zh.md)
 
-| 仓库 | 做什么 |
+Native, well-made shells for the apps you use every day. Each shell lives in its own repository, is written with NSH (Native Shell), and works the same on iOS, Android, macOS, Windows, Linux and the web.
+
+| Repository | What it is |
 |---|---|
-| [xshell.app](https://github.com/appxshell/xshell.app) | 官网、交互规范、路线图、品牌资源 |
-| [dsh-shell](https://github.com/appxshell/dsh-shell) | dsh shell，DeepSeek Harness 的全端客户端（首发） |
-| [link-shell](https://github.com/appxshell/link-shell) | Link Shell，基于 iroh 的跨端连接，直连优先，中继兜底，可自建 |
+| [xshell.app](https://github.com/appxshell/xshell.app) | Website, interaction guidelines, roadmap and brand assets |
+| [dsh-shell](https://github.com/appxshell/dsh-shell) | DSH Shell, a native client for every platform, built on DeepSeek Harness (first release) |
+| [link-shell](https://github.com/appxshell/link-shell) | Link Shell, cross-device connectivity built on iroh: direct first, relay as fallback, self-hostable |
 
-两层共用基础：界面层 ui.xshell（由 shadcn-nsh 转入）和连接层 Link Shell。
+Two shared layers sit underneath: the UI layer ui.xshell (moving over from shadcn-nsh) and the connectivity layer Link Shell.
 
-所有代码以 Apache-2.0 发布。
+DSH Shell is built on DeepSeek Harness and is not an official DeepSeek product.
+
+All code is released under Apache-2.0.
