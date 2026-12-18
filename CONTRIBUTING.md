@@ -5,7 +5,8 @@ English | [简体中文](https://github.com/appxshell/.github/blob/main/CONTRIBU
 Thanks for helping out. These are the conventions of every repository in the appxshell organization. A repository can
 add its own rules in its `AGENTS.md` or `docs/ARCHITECTURE.md`; where it does, the repository's rule wins and says why.
 
-If you work with an AI agent, install the organization's skills, which carry these conventions in a form agents follow:
+The rules are written here and nowhere else. If you work with an AI agent, install the organization's skills: they
+don't repeat these rules, they link here and add how to do each stage of the work well.
 
 ```sh
 npx skills add appxshell/skills
@@ -31,7 +32,7 @@ npx skills add longbridge/nsh    # NSH's own coding and design guides
 - **Each commit is one step** that builds and makes sense alone. The commit that adds a replacement removes what it
   replaces.
 - **Merging**: rebase merge, so each commit lands on `main` as written. Squash only a branch that is one step anyway.
-  Merge only when CI is green.
+  Merge only when CI is green. An agent merges only when a maintainer says so for that pull request.
 - **Pull request description**: why, what changes for the user (before and after), how it was verified, and what is
   deliberately left out. The template asks for these.
 
@@ -66,6 +67,10 @@ request, including commits an agent wrote for them, needs no sign-off.
 | `LICENSE`, `NOTICE`         | Apache-2.0; `NOTICE` says that the App X Shell name and logo are not licensed with the code |
 | `AGENTS.md`, `CLAUDE.md`    | How to work in the repo; `CLAUDE.md` is one line, `@AGENTS.md`                              |
 | `CHANGELOG.md`              | Once the repository releases anything                                                       |
+| `docs/ARCHITECTURE.md`      | How it is built (stack, layout, layers, seams), once the first convention is settled        |
+| `docs/GLOSSARY.md`          | What its terms mean, once the first term is settled                                         |
+| `docs/specs/`, `docs/decisions/` | Optional: `YYYY-MM-DD-<feature>.md` goals, `NNNN-<decision>.md` hard-to-undo choices  |
+| A lockfile                  | Committed; installs and CI use it                                                           |
 | A CI workflow               | Runs the `check` and `test` entry points on every pull request                              |
 
 The social preview is made with `brand/tools/social.py` in appxshell/xshell.app. Upload the same image in the
@@ -87,12 +92,21 @@ repository's Settings → General → Social preview.
 
 - **[Semantic Versioning](https://semver.org)**. Versions start at `0.1.0`; while the major version is 0, a minor
   release may break things and says so.
-- **`CHANGELOG.md`** in the [Keep a Changelog](https://keepachangelog.com) format. A pull request that changes anything
-  a user, a caller or a deployment notices adds a line under `## Unreleased`.
-- **A release** is a pull request that moves `Unreleased` under the new version and sets the version in the manifests;
-  once it merges, the release commit gets a tag `vX.Y.Z` and a GitHub Release whose notes are that CHANGELOG section.
+- **Breaking** means anything a user, caller or deployment relied on that now works differently: public API, CLI flags,
+  config names and formats, file formats, schemas, environment variables, a minimum platform version.
+- **The version lives in one place**, the main manifest (`package.json`, `Cargo.toml`, `nsh.json`); other copies are
+  generated from it.
+- **`CHANGELOG.md`** in the [Keep a Changelog](https://keepachangelog.com) format, in English. A pull request that
+  changes anything a user, a caller or a deployment notices adds a line under `## Unreleased`, grouped as Added,
+  Changed, Deprecated, Removed, Fixed or Security. Refactors, tests and CI changes get none.
+- **A release** is a pull request titled `chore(release): vX.Y.Z` that moves `Unreleased` under
+  `## [X.Y.Z] - YYYY-MM-DD`, sets the version in the manifest, and changes nothing else. Once it merges, the merged commit
+  gets an annotated tag `vX.Y.Z` and a GitHub Release whose notes are that CHANGELOG section; pre-releases are
+  `vX.Y.Z-beta.1` and marked as such. What ships is built from the tag in CI. A tag is never moved or reused.
+- **Publishing** to a store, a registry or a website happens only when a maintainer says so for that release.
 - **NSH apps**: `version` in `nsh.json` is the same version; `build` grows with every store upload, set by CI from the
-  run number. Each platform packages on a runner of its own system.
+  run number. Each platform packages on a runner of its own system. The app id `app.xshell.<id>` never changes once an
+  app is in a store. Signing keys and store credentials live in CI secrets, never in the repository.
 
 ## CI
 
@@ -101,13 +115,34 @@ repository's Settings → General → Social preview.
 - Changes under `.github/workflows/` need a token with the `workflow` scope. If yours can't push them, put the file in
   the pull request description and a maintainer adds it.
 
+## Which repository holds what
+
+| Repository   | What it holds                                                               |
+| ------------ | --------------------------------------------------------------------------- |
+| `.github`    | The organization profile, these conventions, `SECURITY`, issue and PR templates |
+| `xshell.app` | The website, the roadmap, and the brand rules and assets in `brand/`        |
+| `ui`         | ui.xshell: the shared interface components and their per-platform styles    |
+| `link-shell` | Link Shell: device-to-device connections, the shared connectivity layer     |
+| `dsh-shell`  | DSH Shell: the native client for DeepSeek Harness                           |
+| `skills`     | The organization's agent skills                                             |
+
+A change goes where its owner is: what two shells need goes into `ui` (interface) or `link-shell` (connectivity), not a
+copy in each. Windows, navigation, updates and system capabilities come from NSH itself.
+
 ## Names and brand
 
 - Products are named `<Name> Shell`; an abbreviation is written in capitals (DSH Shell). The parent brand is App X
-  Shell, never "Xshell" or "XShell". The full rules are in `brand/` of appxshell/xshell.app.
+  Shell, never "Xshell" or "XShell". ui.xshell is a library and has no "Shell" in its name. The full rules are in
+  `brand/naming.md` of appxshell/xshell.app.
+- Identifiers use the lowercase `<id>`: site `<id>.xshell.app`, repository `appxshell/<id>-shell`, package
+  `@appxshell/<id>`, app id `app.xshell.<id>`.
+- Colours, logos, icons and social previews come from `brand/` in appxshell/xshell.app (`tokens.json`,
+  `products.json`, and the generators in `brand/tools/`); a new product gets its `products.json` entry first.
 - DSH Shell is built on DeepSeek Harness and is not an official DeepSeek product. Say so wherever DSH Shell is
   presented.
 - The App X Shell name and logo are not covered by Apache-2.0.
+- Code adapted from elsewhere keeps its license and attribution, noted in `NOTICE` or beside the code; code under a
+  license incompatible with Apache-2.0 doesn't come in.
 
 ## Security
 
