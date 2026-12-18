@@ -1,7 +1,23 @@
-**改动前：**
+## Why
 
-**改动后：**
+<!-- The problem, in one or two sentences. Link the issue if there is one. -->
 
-**怎么做的：**
+## Before and after
 
-- [ ] 已用 `git commit -s` 签名（DCO）
+- **Before:**
+- **After:**
+
+## How it was verified
+
+<!-- What you ran and walked as a user would. Screenshots for visual changes. -->
+
+## Out of scope
+
+-
+
+## Checklist
+
+- [ ] `check` and `test` pass
+- [ ] `README.md` and `README.zh.md` changed together, if either changed
+- [ ] A line under `## Unreleased` in `CHANGELOG.md`, if users or callers will notice the change
+- [ ] Commits signed off (`git commit -s`), if you are not a maintainer

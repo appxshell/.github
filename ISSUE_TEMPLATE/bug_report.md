@@ -1,16 +1,20 @@
 ---
-name: 问题报告
-about: 报告一个错误
+name: Bug report / 问题报告
+about: Something doesn't work as expected / 有东西没按预期工作
 labels: bug
 ---
 
-**发生了什么**
+<!-- English or Chinese, either is fine. 中文或英文都可以。 -->
 
-**期望的结果**
+**What happened / 发生了什么**
 
-**复现步骤**
+**What you expected / 期望的结果**
+
+**Steps to reproduce / 复现步骤**
+
 1.
 
-**环境**
-- 壳和版本：
-- 系统和版本：
+**Environment / 环境**
+
+- Shell and version / 壳和版本:
+- OS and version / 系统和版本:
