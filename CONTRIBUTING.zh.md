@@ -49,7 +49,8 @@ npx skills add longbridge/nsh    # NSH 官方的编码和设计指南
   - 两份在标题下方互相链接：`English | [简体中文](README.zh.md)` 和 `[English](README.md) | 简体中文`。
   - 两份在同一个 PR 里一起改。只能写一种语言时在 PR 里说明，维护者会在合并前补上另一份。
   - 网站英文在 `/`，简体中文在 `/zh/`，每页都能切换语言。
-- **给贡献者和 Agent 看的内容只写英文**：`AGENTS.md`、`docs/ARCHITECTURE.md`、`docs/GLOSSARY.md`、需求说明和决策记录。
+- **给贡献者和 Agent 看的内容只写英文**：`AGENTS.md`、`docs/ARCHITECTURE.md`、`docs/GLOSSARY.md`、需求说明、决策记录、
+  `docs/reference/` 里的参考文档和 Agent 技能。
   只有一份，就不会两份对不上。
 - 产品名在任何语言里都不翻译：App X Shell、`<名称> Shell`（DSH Shell、Link Shell）、ui.xshell。
 
@@ -59,16 +60,44 @@ npx skills add longbridge/nsh    # NSH 官方的编码和设计指南
 | --------------------------- | ---------------------------------------------------------------- |
 | `README.md`、`README.zh.md` | 是什么、怎么运行，中英两份                                       |
 | `docs/social-preview.png`   | 1280×640 的分享预览图，在两份 README 的语言切换下方显示          |
-| `LICENSE`、`NOTICE`         | Apache-2.0；`NOTICE` 写明 App X Shell 的名称和标志不随代码授权   |
+| `LICENSE`、`NOTICE`         | Apache-2.0；`NOTICE` 写明 App X Shell 的名称和标志不随代码授权，并链接商标使用规则 |
 | `AGENTS.md`、`CLAUDE.md`    | 在这个仓库里怎么工作；`CLAUDE.md` 只有一行 `@AGENTS.md`          |
 | `docs/ARCHITECTURE.md`      | 怎么构建的（技术栈、目录、分层、接缝），定下第一条约定时创建     |
 | `docs/GLOSSARY.md`          | 术语的含义，定下第一个术语时创建                                 |
 | `docs/specs/`、`docs/decisions/` | 可选：`YYYY-MM-DD-<feature>.md` 写目标，`NNNN-<decision>.md` 写难以撤回的决定 |
+| `website/`                  | 产品自己的官网和使用指南，部署在 `<id>.xshell.app`（见下一节）    |
+| `docs/reference/`、`skills/appxshell-<id>/` | 参考文档和 Agent 技能，项目有了给别人用的 API、命令行或配置后就要有（见下一节） |
 | 锁文件                      | 提交进仓库，安装和 CI 都按它来                                   |
 | 一个 CI workflow            | 每个 PR 都跑 `check` 和 `test` 两个入口                          |
 
 分享预览图用 appxshell/xshell.app 里的 `brand/tools/social.py` 生成。同一张图也要在仓库的 Settings → General →
 Social preview 里上传。
+
+## 官网、文档和 Agent 技能
+
+每个项目的文档都放在自己的仓库里，分三层，每层只有一个来源：
+
+| 层             | 位置                                 | 给谁看                       | 语言     |
+| -------------- | ------------------------------------ | ---------------------------- | -------- |
+| 参考文档       | `docs/reference/`                    | 使用这个项目的开发者和 Agent | 英文     |
+| Agent 技能     | `skills/appxshell-<id>/`             | 使用这个项目的编码 Agent     | 英文     |
+| 官网和使用指南 | `website/`，部署在 `<id>.xshell.app` | 用户                         | 中英两份 |
+
+- **参考文档是唯一来源**，写这个项目提供给代码和写脚本的人的东西：API、组件、命令行、配置、文件格式和协议。每个单元一个
+  文件（`docs/reference/<unit>.md`），在 `docs/reference/README.md` 里按用途索引。每个文件开头依次是 Usage、When not
+  to use、API（用表格）和 Examples，怎么实现的、为什么这样定写在它们后面。
+- **先改参考文档。** 改动上面这些东西的 PR，先改参考文档再改代码，放在同一个 PR 或它之前的 PR 里，并在 PR 描述里列出
+  改了什么。
+- **Agent 技能教 Agent 怎么用这个项目**，不教怎么开发它（那是 appxshell/skills 的事）。`SKILL.md` 手写：什么时候用、
+  Agent 容易做错的规则、怎么验证。`references/` 由 `fix` 从 `docs/reference/` 生成（上面那四节），过期时 `check`
+  报错。生成的文件开头写明从哪里生成，不手改。安装方式是 `npx skills add appxshell/<仓库名>`。
+- **官网**用 [Astro](https://astro.build) 加 [Starlight](https://starlight.astro.build)，放在 `website/`，由 GitHub
+  Pages 部署到 `<id>.xshell.app`：产品是什么、下载、使用指南。官网不重写参考文档，只链接过去，并给 Agent 发布
+  `llms.txt`（和技能的 references 一起生成）和 `llms-full.txt`（构建网站时生成）。
+- **每个项目要有哪些。** 被别的代码调用的库或服务（ui、Link Shell）三层都要。应用先要官网和使用指南，有了给别人用的
+  命令行、配置或 API 后再加参考文档和技能。什么数据离开设备、发到哪里、保存什么，写成使用指南里的一页隐私说明。
+- **xshell.app** 只放品牌、产品目录和路线图，链接到各产品的官网；产品文档留在产品自己的仓库里。
+- **`AGENTS.md` 写明先读哪份**：用一张表把每类改动对应到要先读的文档。
 
 ## 代码和检查
 
@@ -111,21 +140,23 @@ Social preview 里上传。
 | `ui`         | ui.xshell：共用的界面组件和各平台样式                        |
 | `link-shell` | Link Shell：设备间连接，共用的连接层                         |
 | `dsh-shell`  | DSH Shell：DeepSeek Harness 的原生客户端                     |
-| `skills`     | 组织的 Agent 技能                                            |
+| `skills`     | 组织的 Agent 技能，教怎么开发这些仓库；教怎么用某个项目的技能放在那个项目自己的仓库里 |
 
 改动放在归属它的仓库：两个 shell 都要用的东西放进 `ui`（界面）或 `link-shell`（连接），不在每个 shell 里各放一份。
 窗口、导航、更新和系统能力直接用 NSH 的。
 
 ## 名称和品牌
 
-- 产品名用 `<名称> Shell`，缩写全部大写（DSH Shell）。母品牌叫 App X Shell，不写成 “Xshell” 或 “XShell”。ui.xshell
-  是库，名字里没有 “Shell”。完整规则在 appxshell/xshell.app 的 `brand/naming.md` 里。
+- 产品名用 `<名称> Shell`，缩写全部大写（DSH Shell）。母品牌叫 App X Shell，每次都写全称，不写成 “X Shell”、
+  “Xshell” 或 “XShell”。ui.xshell 是库，名字里没有 “Shell”。完整规则在 appxshell/xshell.app 的 `brand/naming.md` 里。
 - 标识符用小写的 `<id>`：网站 `<id>.xshell.app`，仓库 `appxshell/<id>-shell`，包 `@appxshell/<id>`，应用 id
   `app.xshell.<id>`。
 - 颜色、标志、图标和分享预览图都来自 appxshell/xshell.app 的 `brand/`（`tokens.json`、`products.json` 和
   `brand/tools/` 里的生成脚本）；新产品先在 `products.json` 里加一项。
 - DSH Shell 基于 DeepSeek Harness 构建，不是 DeepSeek 官方产品。介绍 DSH Shell 的地方都要写明这一点。
-- App X Shell 的名称和标志不在 Apache-2.0 授权范围内。
+- App X Shell 的名称和标志不在 Apache-2.0 授权范围内，别人可以怎么用见
+  [商标使用规则](https://github.com/appxshell/xshell.app/blob/main/TRADEMARKS.zh.md)；App X Shell 与 NetSarang 的
+  Xshell 没有关系。
 - 从别处改编的代码保留原许可和署名，写在 `NOTICE` 里或代码旁边；许可与 Apache-2.0 不兼容的代码不引入。
 
 ## 安全
