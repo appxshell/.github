@@ -5,7 +5,8 @@
 感谢你愿意帮忙。下面是 appxshell 组织里所有仓库共用的规范。仓库可以在自己的 `AGENTS.md` 或 `docs/ARCHITECTURE.md`
 里加规则；两者不一致时以仓库自己的为准，并写明原因。
 
-如果你和 AI Agent 一起工作，请安装组织的技能，它把这些规范写成了 Agent 能照着做的形式：
+规范只写在这里。如果你和 AI Agent 一起工作，请安装组织的技能：技能不复述这些规范，只链接到这里，并补充每个阶段的
+工作怎么做好。
 
 ```sh
 npx skills add appxshell/skills
@@ -29,6 +30,7 @@ npx skills add longbridge/nsh    # NSH 官方的编码和设计指南
   破坏性改动在 scope 后加 `!`，并在正文里说明调用方要怎么改。
 - **每个提交是一步**：能单独构建、单独看懂。引入替代品的那个提交，同时删掉被替代的东西。
 - **合并方式**：rebase merge，每个提交原样进入 `main`。本来就只有一步的分支才用 squash。CI 通过后才合并。
+  Agent 只在维护者对这个 PR 明确同意后才合并。
 - **PR 描述**：为什么改、对用户来说改前和改后有什么不同、怎么验证的、有意不做什么。PR 模板会提示这几项。
 
 ## 签名（DCO）
@@ -58,6 +60,10 @@ npx skills add longbridge/nsh    # NSH 官方的编码和设计指南
 | `LICENSE`、`NOTICE`         | Apache-2.0；`NOTICE` 写明 App X Shell 的名称和标志不随代码授权   |
 | `AGENTS.md`、`CLAUDE.md`    | 在这个仓库里怎么工作；`CLAUDE.md` 只有一行 `@AGENTS.md`          |
 | `CHANGELOG.md`              | 仓库开始发布之后才有                                             |
+| `docs/ARCHITECTURE.md`      | 怎么构建的（技术栈、目录、分层、接缝），定下第一条约定时创建     |
+| `docs/GLOSSARY.md`          | 术语的含义，定下第一个术语时创建                                 |
+| `docs/specs/`、`docs/decisions/` | 可选：`YYYY-MM-DD-<feature>.md` 写目标，`NNNN-<decision>.md` 写难以撤回的决定 |
+| 锁文件                      | 提交进仓库，安装和 CI 都按它来                                   |
 | 一个 CI workflow            | 每个 PR 都跑 `check` 和 `test` 两个入口                          |
 
 分享预览图用 appxshell/xshell.app 里的 `brand/tools/social.py` 生成。同一张图也要在仓库的 Settings → General →
@@ -77,12 +83,18 @@ Social preview 里上传。
 
 - **[语义化版本](https://semver.org/lang/zh-CN/)**。从 `0.1.0` 开始；主版本号为 0 期间，次版本可以有破坏性改动，
   但要写明。
-- **`CHANGELOG.md`** 用 [Keep a Changelog](https://keepachangelog.com/zh-CN/) 格式。用户、调用方或部署能察觉到的改动，
-  在 PR 里往 `## Unreleased` 下加一行。
-- **发布**是一个 PR：把 `Unreleased` 移到新版本号下，并改好各清单文件里的版本。合并后给这个提交打 `vX.Y.Z` 标签，
-  发一个 GitHub Release，说明就用 CHANGELOG 里这一节。
+- **破坏性改动**指用户、调用方或部署依赖的东西行为变了：公开 API、命令行参数、配置项名称和格式、文件格式、数据结构、
+  环境变量、最低平台版本。
+- **版本号只放一处**：主清单文件（`package.json`、`Cargo.toml`、`nsh.json`），其他地方的副本都从它生成。
+- **`CHANGELOG.md`** 用 [Keep a Changelog](https://keepachangelog.com/zh-CN/) 格式，写英文。用户、调用方或部署能察觉到
+  的改动，在 PR 里往 `## Unreleased` 下加一行，按 Added、Changed、Deprecated、Removed、Fixed、Security 分组。重构、
+  测试和 CI 的改动不写。
+- **发布**是一个标题为 `chore(release): vX.Y.Z` 的 PR：把 `Unreleased` 移到 `## [X.Y.Z] - YYYY-MM-DD` 下，改好主清单
+  里的版本，别的什么都不改。合并后给这个提交打附注标签 `vX.Y.Z`，发一个 GitHub Release，说明就用 CHANGELOG 里这一节；
+  预发布版本是 `vX.Y.Z-beta.1`，并标为预发布。要发出去的东西由 CI 从标签构建。标签不移动、不复用。
+- **发布到**应用商店、包仓库或网站，只在维护者对这次发布明确同意后进行。
 - **NSH 应用**：`nsh.json` 的 `version` 用同一个版本号；`build` 每次上传应用商店都要增加，由 CI 用运行编号填。各平台
-  在各自系统的 runner 上打包。
+  在各自系统的 runner 上打包。应用 id `app.xshell.<id>` 上架后不再改。签名密钥和商店凭据放在 CI secrets 里，不进仓库。
 
 ## CI
 
@@ -90,12 +102,31 @@ Social preview 里上传。
 - action 用最新的主版本，按锁文件安装依赖，取消被新提交取代的运行。
 - 改 `.github/workflows/` 下的文件需要带 `workflow` 权限的令牌。推不了的话，把文件内容写进 PR 描述，由维护者添加。
 
+## 哪个仓库放什么
+
+| 仓库         | 内容                                                         |
+| ------------ | ------------------------------------------------------------ |
+| `.github`    | 组织主页、这份规范、`SECURITY`、issue 和 PR 模板             |
+| `xshell.app` | 官网、路线图，以及 `brand/` 里的品牌规则和素材               |
+| `ui`         | ui.xshell：共用的界面组件和各平台样式                        |
+| `link-shell` | Link Shell：设备间连接，共用的连接层                         |
+| `dsh-shell`  | DSH Shell：DeepSeek Harness 的原生客户端                     |
+| `skills`     | 组织的 Agent 技能                                            |
+
+改动放在归属它的仓库：两个 shell 都要用的东西放进 `ui`（界面）或 `link-shell`（连接），不在每个 shell 里各放一份。
+窗口、导航、更新和系统能力直接用 NSH 的。
+
 ## 名称和品牌
 
-- 产品名用 `<名称> Shell`，缩写全部大写（DSH Shell）。母品牌叫 App X Shell，不写成 “Xshell” 或 “XShell”。完整规则
-  在 appxshell/xshell.app 的 `brand/` 里。
+- 产品名用 `<名称> Shell`，缩写全部大写（DSH Shell）。母品牌叫 App X Shell，不写成 “Xshell” 或 “XShell”。ui.xshell
+  是库，名字里没有 “Shell”。完整规则在 appxshell/xshell.app 的 `brand/naming.md` 里。
+- 标识符用小写的 `<id>`：网站 `<id>.xshell.app`，仓库 `appxshell/<id>-shell`，包 `@appxshell/<id>`，应用 id
+  `app.xshell.<id>`。
+- 颜色、标志、图标和分享预览图都来自 appxshell/xshell.app 的 `brand/`（`tokens.json`、`products.json` 和
+  `brand/tools/` 里的生成脚本）；新产品先在 `products.json` 里加一项。
 - DSH Shell 基于 DeepSeek Harness 构建，不是 DeepSeek 官方产品。介绍 DSH Shell 的地方都要写明这一点。
 - App X Shell 的名称和标志不在 Apache-2.0 授权范围内。
+- 从别处改编的代码保留原许可和署名，写在 `NOTICE` 里或代码旁边；许可与 Apache-2.0 不兼容的代码不引入。
 
 ## 安全
 
