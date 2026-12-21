@@ -58,7 +58,7 @@ request, including commits an agent wrote for them, needs no sign-off.
   - Websites keep English at `/` and Simplified Chinese at `/zh/`, with a language switch on every page.
 - **What contributors and agents read is English only**: `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/GLOSSARY.md`,
   specs, decision records, the reference in `docs/reference/` and agent skills. One copy can't drift.
-- Product names are never translated: App X Shell, `<Name> Shell` (DSH Shell, Link Shell), ui.xshell.
+- Product names are never translated: App X Shell, `<Name> Shell` (DSH Shell), ui.xshell, link.xshell.
 
 ## What every repository has
 
@@ -106,7 +106,7 @@ Every project documents itself in its own repository, in three layers, each with
   It is deployed by GitHub Pages to `<id>.xshell.app`: what the product is, downloads, and the user guide. It doesn't
   restate the reference but links to it, and publishes for agents an `llms.txt` (generated with the skill's
   references) and an `llms-full.txt` (made when the site builds).
-- **What each project has.** A library or a service other code calls (ui, Link Shell) has all three. An app has its
+- **What each project has.** A library or a service other code calls (ui, link) has all three. An app has its
   website and user guide, and adds the reference and the skill once it has a command line, a configuration or an API
   that others use. What leaves the device, where it goes and what is kept is a page of the user guide, the privacy
   note.
@@ -159,20 +159,21 @@ Every project documents itself in its own repository, in three layers, each with
 | `.github`    | The organization profile, these conventions, `SECURITY`, issue and PR templates |
 | `xshell.app` | The website, the roadmap, and the brand rules and assets in `brand/`        |
 | `ui`         | ui.xshell: the shared interface components and their per-platform styles    |
-| `link-shell` | Link Shell: device-to-device connections, the shared connectivity layer     |
+| `link`       | link.xshell: device-to-device connections that apps embed, and Link Relay   |
 | `dsh-shell`  | DSH Shell: the native client for DeepSeek Harness                           |
 | `skills`     | The organization's agent skills for working on these repositories; each project's skill for using it lives in that project |
 
-A change goes where its owner is: what two shells need goes into `ui` (interface) or `link-shell` (connectivity), not a
+A change goes where its owner is: what two shells need goes into `ui` (interface) or `link` (connectivity), not a
 copy in each. Windows, navigation, updates and system capabilities come from NSH itself.
 
 ## Names and brand
 
 - Products are named `<Name> Shell`; an abbreviation is written in capitals (DSH Shell). The parent brand is App X
-  Shell, written in full every time, never "X Shell", "Xshell" or "XShell". ui.xshell is a library and has no "Shell"
-  in its name. The full rules are in `brand/naming.md` of appxshell/xshell.app.
+  Shell, written in full every time, never "X Shell", "Xshell" or "XShell". ui.xshell and link.xshell are the platform
+  layer: packages apps are built on, not apps, so their names have no "Shell". The full rules are in `brand/naming.md` of appxshell/xshell.app.
 - Identifiers use the lowercase `<id>`: site `<id>.xshell.app`, repository `appxshell/<id>-shell`, package
-  `@appxshell/<id>`, app id `app.xshell.<id>`.
+  `@appxshell/<id>`, app id `app.xshell.<id>`. The platform layer uses site `<id>.xshell.app`, repository
+  `appxshell/<id>` and package `xshell-<id>`.
 - Colours, logos, icons and social previews come from `brand/` in appxshell/xshell.app (`tokens.json`,
   `products.json`, and the generators in `brand/tools/`); a new product gets its `products.json` entry first.
 - DSH Shell is built on DeepSeek Harness and is not an official DeepSeek product. Say so wherever DSH Shell is

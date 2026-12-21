@@ -52,7 +52,7 @@ npx skills add longbridge/nsh    # NSH 官方的编码和设计指南
 - **给贡献者和 Agent 看的内容只写英文**：`AGENTS.md`、`docs/ARCHITECTURE.md`、`docs/GLOSSARY.md`、需求说明、决策记录、
   `docs/reference/` 里的参考文档和 Agent 技能。
   只有一份，就不会两份对不上。
-- 产品名在任何语言里都不翻译：App X Shell、`<名称> Shell`（DSH Shell、Link Shell）、ui.xshell。
+- 产品名在任何语言里都不翻译：App X Shell、`<名称> Shell`（DSH Shell）、ui.xshell、link.xshell。
 
 ## 每个仓库都有的文件
 
@@ -96,7 +96,7 @@ Social preview 里上传。
   产品自己的颜色；怎么搭见[文档站](https://xshell.app/zh/docs/docs-sites/)。由 GitHub Pages 部署到
   `<id>.xshell.app`：产品是什么、下载、使用指南。官网不重写参考文档，只链接过去，并给 Agent 发布
   `llms.txt`（和技能的 references 一起生成）和 `llms-full.txt`（构建网站时生成）。
-- **每个项目要有哪些。** 被别的代码调用的库或服务（ui、Link Shell）三层都要。应用先要官网和使用指南，有了给别人用的
+- **每个项目要有哪些。** 被别的代码调用的库或服务（ui、link）三层都要。应用先要官网和使用指南，有了给别人用的
   命令行、配置或 API 后再加参考文档和技能。什么数据离开设备、发到哪里、保存什么，写成使用指南里的一页隐私说明。
 - **xshell.app** 只放品牌、产品目录和路线图，链接到各产品的官网；产品文档留在产品自己的仓库里。
 - **`AGENTS.md` 写明先读哪份**：用一张表把每类改动对应到要先读的文档。
@@ -140,19 +140,19 @@ Social preview 里上传。
 | `.github`    | 组织主页、这份规范、`SECURITY`、issue 和 PR 模板             |
 | `xshell.app` | 官网、路线图，以及 `brand/` 里的品牌规则和素材               |
 | `ui`         | ui.xshell：共用的界面组件和各平台样式                        |
-| `link-shell` | Link Shell：设备间连接，共用的连接层                         |
+| `link`       | link.xshell：嵌进应用里的设备间连接，以及 Link Relay          |
 | `dsh-shell`  | DSH Shell：DeepSeek Harness 的原生客户端                     |
 | `skills`     | 组织的 Agent 技能，教怎么开发这些仓库；教怎么用某个项目的技能放在那个项目自己的仓库里 |
 
-改动放在归属它的仓库：两个 shell 都要用的东西放进 `ui`（界面）或 `link-shell`（连接），不在每个 shell 里各放一份。
+改动放在归属它的仓库：两个 shell 都要用的东西放进 `ui`（界面）或 `link`（连接），不在每个 shell 里各放一份。
 窗口、导航、更新和系统能力直接用 NSH 的。
 
 ## 名称和品牌
 
 - 产品名用 `<名称> Shell`，缩写全部大写（DSH Shell）。母品牌叫 App X Shell，每次都写全称，不写成 “X Shell”、
-  “Xshell” 或 “XShell”。ui.xshell 是库，名字里没有 “Shell”。完整规则在 appxshell/xshell.app 的 `brand/naming.md` 里。
+  “Xshell” 或 “XShell”。ui.xshell 和 link.xshell 是平台层：应用建在它们上面，它们自己不是应用，所以名字里没有 “Shell”。完整规则在 appxshell/xshell.app 的 `brand/naming.md` 里。
 - 标识符用小写的 `<id>`：网站 `<id>.xshell.app`，仓库 `appxshell/<id>-shell`，包 `@appxshell/<id>`，应用 id
-  `app.xshell.<id>`。
+  `app.xshell.<id>`。平台层用网站 `<id>.xshell.app`、仓库 `appxshell/<id>`、包 `xshell-<id>`。
 - 颜色、标志、图标和分享预览图都来自 appxshell/xshell.app 的 `brand/`（`tokens.json`、`products.json` 和
   `brand/tools/` 里的生成脚本）；新产品先在 `products.json` 里加一项。
 - DSH Shell 基于 DeepSeek Harness 构建，不是 DeepSeek 官方产品。介绍 DSH Shell 的地方都要写明这一点。
