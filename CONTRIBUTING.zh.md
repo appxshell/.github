@@ -111,6 +111,9 @@ Social preview 里上传。
   它自带的命令，配置写在 `bunfig.toml`。不用 Node.js、npm 和 Vite+，也不另装格式化、lint 或类型检查工具；确实离不开
   其中某一个时，在 `docs/ARCHITECTURE.md` 写明原因。`package.json` 的 `packageManager` 固定 Bun 版本，锁文件是
   `bun.lock`。每个仓库的 Markdown 和 JSON 都用 `bun fmt` 格式化。
+- **每个仓库的 `bunfig.toml` 都是同一份文件**，从
+  [codebase-setup](https://github.com/appxshell/skills/blob/main/skills/code/codebase-setup/assets/bunfig.toml) 复制。
+  要改先改那一份；各仓库不加自己的路径或设置。
 - **一个仓库里有多个包时用 [Bun workspaces](https://bun.com/docs/install/workspaces)**：成员之间用 `workspace:*`
   互相依赖，共用的版本写进 catalog，根目录的 `check`、`fix`、`test` 覆盖所有成员。每个产品仍然各用一个仓库。
 - **从最新稳定版开始**：语言、工具链和依赖都用最新稳定版；提交一份锁文件。
