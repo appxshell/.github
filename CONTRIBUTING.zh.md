@@ -9,8 +9,8 @@
 工作怎么做好。
 
 ```sh
-npx skills add appxshell/skills
-npx skills add longbridge/nsh    # NSH 官方的编码和设计指南
+bunx skills add appxshell/skills
+bunx skills add longbridge/nsh    # NSH 官方的编码和设计指南
 ```
 
 ## 开始之前
@@ -56,19 +56,19 @@ npx skills add longbridge/nsh    # NSH 官方的编码和设计指南
 
 ## 每个仓库都有的文件
 
-| 文件                        | 用途                                                             |
-| --------------------------- | ---------------------------------------------------------------- |
-| `README.md`、`README.zh.md` | 是什么、怎么运行，中英两份                                       |
-| `docs/social-preview.png`   | 1280×640 的分享预览图，在两份 README 的语言切换下方显示          |
-| `LICENSE`、`NOTICE`         | Apache-2.0；`NOTICE` 写明 App X Shell 的名称和标志不随代码授权，并链接商标使用规则 |
-| `AGENTS.md`、`CLAUDE.md`    | 在这个仓库里怎么工作；`CLAUDE.md` 只有一行 `@AGENTS.md`          |
-| `docs/ARCHITECTURE.md`      | 怎么构建的（技术栈、目录、分层、接缝），定下第一条约定时创建     |
-| `docs/GLOSSARY.md`          | 术语的含义，定下第一个术语时创建                                 |
-| `docs/specs/`、`docs/decisions/` | 可选：`YYYY-MM-DD-<feature>.md` 写目标，`NNNN-<decision>.md` 写难以撤回的决定 |
-| `website/`                  | 产品自己的官网和使用指南，部署在 `<id>.xshell.app`（见下一节）    |
-| `docs/reference/`、`skills/appxshell-<id>/` | 参考文档和 Agent 技能，项目有了给别人用的 API、命令行或配置后就要有（见下一节） |
-| 锁文件                      | 提交进仓库，安装和 CI 都按它来                                   |
-| 一个 CI workflow            | 每个 PR 都跑 `check` 和 `test` 两个入口                          |
+| 文件                                        | 用途                                                                               |
+| ------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `README.md`、`README.zh.md`                 | 是什么、怎么运行，中英两份                                                         |
+| `docs/social-preview.png`                   | 1280×640 的分享预览图，在两份 README 的语言切换下方显示                            |
+| `LICENSE`、`NOTICE`                         | Apache-2.0；`NOTICE` 写明 App X Shell 的名称和标志不随代码授权，并链接商标使用规则 |
+| `AGENTS.md`、`CLAUDE.md`                    | 在这个仓库里怎么工作；`CLAUDE.md` 只有一行 `@AGENTS.md`                            |
+| `docs/ARCHITECTURE.md`                      | 怎么构建的（技术栈、目录、分层、接缝），定下第一条约定时创建                       |
+| `docs/GLOSSARY.md`                          | 术语的含义，定下第一个术语时创建                                                   |
+| `docs/specs/`、`docs/decisions/`            | 可选：`YYYY-MM-DD-<feature>.md` 写目标，`NNNN-<decision>.md` 写难以撤回的决定      |
+| `website/`                                  | 产品自己的官网和使用指南，部署在 `<id>.xshell.app`（见下一节）                     |
+| `docs/reference/`、`skills/appxshell-<id>/` | 参考文档和 Agent 技能，项目有了给别人用的 API、命令行或配置后就要有（见下一节）    |
+| 锁文件                                      | 提交进仓库，安装和 CI 都按它来                                                     |
+| 一个 CI workflow                            | 每个 PR 都跑 `check` 和 `test` 两个入口                                            |
 
 分享预览图用 appxshell/xshell.app 里的 `brand/tools/social.py` 生成。同一张图也要在仓库的 Settings → General →
 Social preview 里上传。
@@ -90,7 +90,7 @@ Social preview 里上传。
   改了什么。
 - **Agent 技能教 Agent 怎么用这个项目**，不教怎么开发它（那是 appxshell/skills 的事）。`SKILL.md` 手写：什么时候用、
   Agent 容易做错的规则、怎么验证。`references/` 由 `fix` 从 `docs/reference/` 生成（上面那四节），过期时 `check`
-  报错。生成的文件开头写明从哪里生成，不手改。安装方式是 `npx skills add appxshell/<仓库名>`。
+  报错。生成的文件开头写明从哪里生成，不手改。安装方式是 `bunx skills add appxshell/<仓库名>`。
 - **官网**用 [Astro](https://astro.build) 加 [Fumadocs](https://www.fumadocs.dev/docs/astro)，放在 `website/`，
   套用共用主题 `@appxshell/docs-theme`（在 appxshell/xshell.app 里），让每个站点和 xshell.app 一个样子，强调色用
   产品自己的颜色；怎么搭见[文档站](https://xshell.app/zh/docs/docs-sites/)。由 GitHub Pages 部署到
@@ -107,6 +107,12 @@ Social preview 里上传。
   TypeScript 项目用 `bun run <名称>`，其他项目用 `make <名称>`。提 PR 前先跑 `check` 和 `test`。
 - **应用用 [NSH](https://nsh.dev) 写**：默认 TSX，TSX 不适合做的部分写成 `ext/` 里的 Rust nshm crate。固定 NSH
   版本：`nsh.json` 的 `nsh` 键写明应用适用的版本范围，CI 安装一个固定版本。
+- **JavaScript 和 TypeScript 只用 [Bun](https://bun.com)**（1.5 及以上）：安装、格式化、lint、类型检查、测试和运行都用
+  它自带的命令，配置写在 `bunfig.toml`。不用 Node.js、npm 和 Vite+，也不另装格式化、lint 或类型检查工具；确实离不开
+  其中某一个时，在 `docs/ARCHITECTURE.md` 写明原因。`package.json` 的 `packageManager` 固定 Bun 版本，锁文件是
+  `bun.lock`。每个仓库的 Markdown 和 JSON 都用 `bun fmt` 格式化。
+- **一个仓库里有多个包时用 [Bun workspaces](https://bun.com/docs/install/workspaces)**：成员之间用 `workspace:*`
+  互相依赖，共用的版本写进 catalog，根目录的 `check`、`fix`、`test` 覆盖所有成员。每个产品仍然各用一个仓库。
 - **从最新稳定版开始**：语言、工具链和依赖都用最新稳定版；提交一份锁文件。
 - **界面相关的改动**遵循 ui.xshell 和 NSH 的设计指南。跨平台界面规则还在 appxshell/ui 里起草，定下来之前先按各平台
   自己的惯例。
@@ -135,13 +141,13 @@ Social preview 里上传。
 
 ## 哪个仓库放什么
 
-| 仓库         | 内容                                                         |
-| ------------ | ------------------------------------------------------------ |
-| `.github`    | 组织主页、这份规范、`SECURITY`、issue 和 PR 模板             |
-| `xshell.app` | 官网、路线图，以及 `brand/` 里的品牌规则和素材               |
-| `ui`         | ui.xshell：共用的界面组件和各平台样式                        |
-| `link`       | link.xshell：嵌进应用里的设备间连接，以及 Link Relay          |
-| `dsh-shell`  | DSH Shell：DeepSeek Harness 的原生客户端                     |
+| 仓库         | 内容                                                                                  |
+| ------------ | ------------------------------------------------------------------------------------- |
+| `.github`    | 组织主页、这份规范、`SECURITY`、issue 和 PR 模板                                      |
+| `xshell.app` | 官网、路线图，以及 `brand/` 里的品牌规则和素材                                        |
+| `ui`         | ui.xshell：共用的界面组件和各平台样式                                                 |
+| `link`       | link.xshell：嵌进应用里的设备间连接，以及 Link Relay                                  |
+| `dsh-shell`  | DSH Shell：DeepSeek Harness 的原生客户端                                              |
 | `skills`     | 组织的 Agent 技能，教怎么开发这些仓库；教怎么用某个项目的技能放在那个项目自己的仓库里 |
 
 改动放在归属它的仓库：两个 shell 都要用的东西放进 `ui`（界面）或 `link`（连接），不在每个 shell 里各放一份。
