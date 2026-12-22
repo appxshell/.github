@@ -127,6 +127,9 @@ Every project documents itself in its own repository, in three layers, each with
   type checker. Where something can't run without one of them, `docs/ARCHITECTURE.md` says why. `package.json` pins the
   Bun version in `packageManager`, and the lockfile is `bun.lock`. Markdown and JSON are formatted by `bun fmt` in every
   repository.
+- **`bunfig.toml` is the same file in every repository**, copied from
+  [codebase-setup](https://github.com/appxshell/skills/blob/main/skills/code/codebase-setup/assets/bunfig.toml). A change
+  is made there first; a repository adds no paths or settings of its own.
 - **Several packages in one repository are [Bun workspaces](https://bun.com/docs/install/workspaces)**: members depend
   on each other with `workspace:*`, share versions through a catalog, and the root's `check`, `fix` and `test` cover
   them all. Each product keeps its own repository.
