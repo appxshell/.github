@@ -114,8 +114,9 @@ Social preview 里上传。
 - **每个仓库的 `bunfig.toml` 都是同一份文件**，从
   [codebase-setup](https://github.com/appxshell/skills/blob/main/skills/code/codebase-setup/assets/bunfig.toml) 复制。
   要改先改那一份；各仓库不加自己的路径或设置。
-- **提交前自动格式化**：`.githooks/pre-commit` 运行 `bun fmt --staged`，有工具链的仓库都用同一个钩子。`bun install`
-  会自动启用它（没有 `package.json` 的仓库用 `make hooks`）。
+- **提交前自动修 lint 并格式化**：`.githooks/pre-commit` 先运行 `bun lint --staged --fix`，再运行
+  `bun fmt --staged`；有修不了的错误就停止提交。有工具链的仓库都用同一个钩子。`bun install` 会自动启用它（没有
+  `package.json` 的仓库用 `make hooks`）。
 - **一个仓库里有多个包时用 [Bun workspaces](https://bun.com/docs/install/workspaces)**：成员之间用 `workspace:*`
   互相依赖，共用的版本写进 catalog，根目录的 `check`、`fix`、`test` 覆盖所有成员。每个产品仍然各用一个仓库。
 - **从最新稳定版开始**：语言、工具链和依赖都用最新稳定版；提交一份锁文件。
