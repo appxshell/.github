@@ -130,8 +130,9 @@ Every project documents itself in its own repository, in three layers, each with
 - **`bunfig.toml` is the same file in every repository**, copied from
   [codebase-setup](https://github.com/appxshell/skills/blob/main/skills/code/codebase-setup/assets/bunfig.toml). A change
   is made there first; a repository adds no paths or settings of its own.
-- **Commits are formatted**: `.githooks/pre-commit` runs `bun fmt --staged`, the same hook in every repository with a
-  toolchain. `bun install` turns it on (`make hooks` where there is no `package.json`).
+- **Commits are linted and formatted**: `.githooks/pre-commit` runs `bun lint --staged --fix`, then `bun fmt --staged`.
+  An error it can't fix stops the commit. The hook is the same in every repository with a toolchain. `bun install` turns
+  it on (`make hooks` where there is no `package.json`).
 - **Several packages in one repository are [Bun workspaces](https://bun.com/docs/install/workspaces)**: members depend
   on each other with `workspace:*`, share versions through a catalog, and the root's `check`, `fix` and `test` cover
   them all. Each product keeps its own repository.
